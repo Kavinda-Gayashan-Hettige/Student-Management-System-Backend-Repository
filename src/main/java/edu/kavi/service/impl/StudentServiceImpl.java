@@ -5,10 +5,11 @@ import edu.kavi.entity.Student;
 import edu.kavi.repository.StudentRepository;
 import edu.kavi.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
+@Service
 public class StudentServiceImpl implements StudentService {
     @Autowired
     private StudentRepository studentRepository;
