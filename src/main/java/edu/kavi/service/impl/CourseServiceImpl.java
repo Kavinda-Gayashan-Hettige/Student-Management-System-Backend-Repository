@@ -1,0 +1,49 @@
+package edu.kavi.service.impl;
+
+import edu.kavi.dto.CourseDto;
+import edu.kavi.entity.Course;
+import edu.kavi.repository.CourseRepository;
+import edu.kavi.service.CourseService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class CourseServiceImpl implements CourseService {
+
+    @Autowired
+    private CourseRepository courseRepository;
+
+    @Override
+    public List<CourseDto> getAllCourses() {
+        List<Course> courses = courseRepository.findAll();
+        return courses.stream().map(this::mapToDto).collect(Collectors.toList());
+    }
+
+    @Override
+    public CourseDto saveCourse(CourseDto courseDto) {
+        Course course = mapToEntity(courseDto);
+        Course savedCourse = courseRepository.save(course);
+        return mapToDto(savedCourse);
+    }
+
+    private CourseDto mapToDto(Course course) {
+        CourseDto dto = new CourseDto();
+        dto.setId(course.getId());
+        dto.setCourseName(course.getCourseName());
+        dto.setCourseCode(course.getCourseCode());
+        dto.setDescription(course.getDescription());
+        return dto;
+    }
+
+    private Course mapToEntity(CourseDto dto) {
+        Course course = new Course();
+        course.setId(dto.getId());
+        course.setCourseName(dto.getCourseName());
+        course.setCourseCode(dto.getCourseCode());
+        course.setDescription(dto.getDescription());
+        return course;
+    }
+}
