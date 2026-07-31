@@ -1,6 +1,6 @@
 package edu.kavi.controller;
 
-import edu.kavi.dto.UserDto;
+import edu.kavi.dto.RequestDto.UserRequest;
 import edu.kavi.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -16,12 +16,12 @@ public class UserController {
     private UserService userService;
 
     @GetMapping
-    public List<UserDto> getAllUsers() {
+    public List<UserRequest> getAllUsers() {
         return userService.getAllUsers();
     }
 
     @PostMapping
-    public UserDto createUser(@RequestBody UserDto userDto) {
+    public UserRequest createUser(@RequestBody UserRequest userDto) {
         return userService.saveUser(userDto);
     }
 }

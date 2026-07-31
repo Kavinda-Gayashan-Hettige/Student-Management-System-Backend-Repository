@@ -1,9 +1,14 @@
 package edu.kavi.service;
 
-import edu.kavi.dto.UserDto;
+import edu.kavi.dto.RequestDto.RegisterRequest;
+import edu.kavi.dto.RequestDto.UserRequest;
+import jakarta.validation.Valid;
+
 import java.util.List;
 
 public interface UserService {
-    List<UserDto> getAllUsers();
-    UserDto saveUser(UserDto userDto);
+    List<UserRequest> getAllUsers();
+    UserRequest saveUser(UserRequest userDto);
+
+    void registerUser(@Valid RegisterRequest request);
 }

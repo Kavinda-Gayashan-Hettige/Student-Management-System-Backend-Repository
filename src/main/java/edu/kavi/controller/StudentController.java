@@ -1,6 +1,6 @@
 package edu.kavi.controller;
 
-import edu.kavi.dto.StudentDto;
+import edu.kavi.dto.RequestDto.StudentRequest;
 import edu.kavi.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -16,12 +16,12 @@ public class StudentController {
     private StudentService studentService;
 
     @GetMapping
-    public List<StudentDto> getAllStudents() {
+    public List<StudentRequest> getAllStudents() {
         return studentService.getAllStudents();
     }
 
     @PostMapping
-    public StudentDto createStudent(@RequestBody StudentDto studentDto) {
+    public StudentRequest createStudent(@RequestBody StudentRequest studentDto) {
         return studentService.saveStudent(studentDto);
     }
 }

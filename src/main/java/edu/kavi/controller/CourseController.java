@@ -1,6 +1,6 @@
 package edu.kavi.controller;
 
-import edu.kavi.dto.CourseDto;
+import edu.kavi.dto.RequestDto.CourseRequest;
 import edu.kavi.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -16,12 +16,12 @@ public class CourseController {
     private CourseService courseService;
 
     @GetMapping
-    public List<CourseDto> getAllCourses() {
+    public List<CourseRequest> getAllCourses() {
         return courseService.getAllCourses();
     }
 
     @PostMapping
-    public CourseDto createCourse(@RequestBody CourseDto courseDto) {
+    public CourseRequest createCourse(@RequestBody CourseRequest courseDto) {
         return courseService.saveCourse(courseDto);
     }
 }

@@ -1,6 +1,6 @@
 package edu.kavi.service.impl;
 
-import edu.kavi.dto.CourseDto;
+import edu.kavi.dto.RequestDto.CourseRequest;
 import edu.kavi.entity.Course;
 import edu.kavi.repository.CourseRepository;
 import edu.kavi.service.CourseService;
@@ -17,20 +17,20 @@ public class CourseServiceImpl implements CourseService {
     private CourseRepository courseRepository;
 
     @Override
-    public List<CourseDto> getAllCourses() {
+    public List<CourseRequest> getAllCourses() {
         List<Course> courses = courseRepository.findAll();
         return courses.stream().map(this::mapToDto).collect(Collectors.toList());
     }
 
     @Override
-    public CourseDto saveCourse(CourseDto courseDto) {
+    public CourseRequest saveCourse(CourseRequest courseDto) {
         Course course = mapToEntity(courseDto);
         Course savedCourse = courseRepository.save(course);
         return mapToDto(savedCourse);
     }
 
-    private CourseDto mapToDto(Course course) {
-        CourseDto dto = new CourseDto();
+    private CourseRequest mapToDto(Course course) {
+        CourseRequest dto = new CourseRequest();
         dto.setId(course.getId());
         dto.setCourseName(course.getCourseName());
         dto.setCourseCode(course.getCourseCode());
@@ -38,7 +38,7 @@ public class CourseServiceImpl implements CourseService {
         return dto;
     }
 
-    private Course mapToEntity(CourseDto dto) {
+    private Course mapToEntity(CourseRequest dto) {
         Course course = new Course();
         course.setId(dto.getId());
         course.setCourseName(dto.getCourseName());

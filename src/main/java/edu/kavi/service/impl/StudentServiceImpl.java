@@ -1,6 +1,6 @@
 package edu.kavi.service.impl;
 
-import edu.kavi.dto.StudentDto;
+import edu.kavi.dto.RequestDto.StudentRequest;
 import edu.kavi.entity.Student;
 import edu.kavi.repository.StudentRepository;
 import edu.kavi.service.StudentService;
@@ -15,21 +15,21 @@ public class StudentServiceImpl implements StudentService {
     private StudentRepository studentRepository;
 
     @Override
-    public List<StudentDto> getAllStudents() {
+    public List<StudentRequest> getAllStudents() {
         List<Student> students = studentRepository.findAll();
         return students.stream().map(this.studentRepository == null ? null : this::mapToDto).collect(Collectors.toList());
     }
 
     @Override
-    public StudentDto saveStudent(StudentDto studentDto) {
+    public StudentRequest saveStudent(StudentRequest studentDto) {
         Student student = mapToEntity(studentDto);
         Student savedStudent = studentRepository.save(student);
         return mapToDto(savedStudent);
     }
 
     // Helper methods for mapping
-    private StudentDto mapToDto(Student student) {
-        StudentDto dto = new StudentDto();
+    private StudentRequest mapToDto(Student student) {
+        StudentRequest dto = new StudentRequest();
         dto.setId(student.getId());
         dto.setName(student.getName());
         dto.setEmail(student.getEmail());
@@ -37,7 +37,7 @@ public class StudentServiceImpl implements StudentService {
         return dto;
     }
 
-    private Student mapToEntity(StudentDto dto) {
+    private Student mapToEntity(StudentRequest dto) {
         Student student = new Student();
         student.setId(dto.getId());
         student.setName(dto.getName());
