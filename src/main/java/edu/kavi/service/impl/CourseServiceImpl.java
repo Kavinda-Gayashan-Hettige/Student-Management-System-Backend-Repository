@@ -29,6 +29,14 @@ public class CourseServiceImpl implements CourseService {
         return mapToDto(savedCourse);
     }
 
+    @Override
+    public void deleteCourse(Long id) {
+        if (!courseRepository.existsById(id)) {
+            throw new RuntimeException("Course not found with id: " + id);
+        }
+        courseRepository.deleteById(id);
+    }
+
     private CourseRequest mapToDto(Course course) {
         CourseRequest dto = new CourseRequest();
         dto.setId(course.getId());
