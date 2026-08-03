@@ -58,6 +58,16 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user);
     }
 
+    @Override
+    public void deleteUser(Long id) {
+
+        if (!userRepository.existsById(id)) {
+            throw new RuntimeException("User not found with id: " + id);
+        }
+
+        userRepository.deleteById(id);
+    }
+
     private UserRequest mapToDto(User user) {
         UserRequest dto = new UserRequest();
         dto.setId(user.getId());

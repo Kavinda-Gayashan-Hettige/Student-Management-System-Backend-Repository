@@ -11,4 +11,6 @@ public interface UserService {
     UserRequest saveUser(UserRequest userDto);
 
     void registerUser(@Valid RegisterRequest request);
+
+    void deleteUser(Long id);
 }
