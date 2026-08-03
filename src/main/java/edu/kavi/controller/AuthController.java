@@ -13,6 +13,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
+import java.util.Map; // මෙය ඉම්පෝට් කරගන්න
+
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin(origins = "http://localhost:3000")
@@ -42,7 +45,23 @@ public class AuthController {
                 new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
         );
         UserDetails userDetails = userDetailsService.loadUserByUsername(request.getUsername());
+
+
         String token = jwtUtils.generateToken(userDetails);
-        return ResponseEntity.ok(token);
+
+
+        String role = userDetails.getAuthorities().stream()
+                .findFirst()
+                .map(grantedAuthority -> grantedAuthority.getAuthority())
+                .orElse("ADMIN");
+
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("token", token);
+        response.put("role", role);
+
+        System.out.println("Backend sending login response: " + response);
+
+        return ResponseEntity.ok(response);
     }
 }
