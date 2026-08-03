@@ -27,6 +27,29 @@ public class StudentServiceImpl implements StudentService {
         return mapToDto(savedStudent);
     }
 
+    @Override
+    public void deleteStudent(Long id) {
+        if (!studentRepository.existsById(id)) {
+            throw new RuntimeException("Course not found with id: " + id);
+        }
+        studentRepository.deleteById(id);
+    }
+
+    @Override
+    public Student updateStudent(Long id, Student studentDetails) {
+
+        Student existingStudent = studentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found with id: " + id));
+
+
+        existingStudent.setName(studentDetails.getName());
+        existingStudent.setEmail(studentDetails.getEmail());
+        existingStudent.setCourse(studentDetails.getCourse());
+
+
+        return studentRepository.save(existingStudent);
+    }
+
     // Helper methods for mapping
     private StudentRequest mapToDto(Student student) {
         StudentRequest dto = new StudentRequest();
