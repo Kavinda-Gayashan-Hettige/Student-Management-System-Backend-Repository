@@ -17,6 +17,7 @@ public class Course {
     private Long id;
 
     private String courseName;
+    @Column(unique = true, nullable = false)
     private String courseCode;
     private String description;
 }

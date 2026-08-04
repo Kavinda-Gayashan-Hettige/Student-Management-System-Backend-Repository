@@ -24,6 +24,13 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     public CourseRequest saveCourse(CourseRequest courseDto) {
+
+
+        if (courseRepository.existsByCourseCode(courseDto.getCourseCode())) {
+            throw new RuntimeException("Error: Course code '" + courseDto.getCourseCode() + "' already exists!");
+        }
+
+
         Course course = mapToEntity(courseDto);
         Course savedCourse = courseRepository.save(course);
         return mapToDto(savedCourse);
