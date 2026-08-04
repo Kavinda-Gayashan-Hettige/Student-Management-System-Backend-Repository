@@ -41,13 +41,21 @@ public class UserServiceImpl implements UserService {
     @Override
     public void registerUser(RegisterRequest request) {
 
+
+        if (userRepository.existsByEmail(request.getEmail())) {
+            throw new RuntimeException("Error: Email is already in use!");
+        }
+
+
+        if (userRepository.existsByUsername(request.getUsername())) {
+            throw new RuntimeException("Error: Username is already taken!");
+        }
+
         User user = new User();
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
 
-
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-
 
         if (request.getRole() == null || request.getRole().isEmpty()) {
             user.setRole("STUDENT");
